@@ -3,12 +3,12 @@ const el=id=>document.getElementById(id)
 const paper=el('paper'),ctx=paper.getContext('2d'),go=el('go')
 let packet,armed=false,busy=false,testing=false
 const MIN_FONT=8,MAX_LINES=4096
-const linkStates={off:'未连接',connecting:'连接中',connected:'已连接'}
+const linkStates={off:'设备管理',connecting:'连接中',connected:'已连接',printing:'打印中'}
 function setLinkState(state){
   const b=el('probe')
   b.dataset.state=state
   el('probeText').textContent=linkStates[state]
-  b.disabled=state==='connecting'
+  b.disabled=busy
 }
 
 const BORDER_STYLES={dash:'裁切虚线',thin:'细实线',bold:'粗实线',double:'双线框',dotted:'点线框',round:'圆角框',corner:'四角定位',none:'无边框'}
@@ -391,22 +391,23 @@ function previewBits(image,bits,extra){
   go.disabled=busy
 }
 function report(msg,done){
-  el(testing?'diagnostic':'status').textContent=msg
+  el(testing?'connection':'status').textContent=msg
   if(done){
-    const passed=testing&&msg.startsWith('测试通过')
+
     testing=false
     busy=false
     document.querySelectorAll('input,select,textarea,button').forEach(e=>e.disabled=false)
-    setLinkState(passed?'connected':'off')
+    paintPrinter()
     render()
   }
 }
 go.onclick=()=>{
   if(!packet||busy)return
+  if(!binding.id){openManager(true);return}
   if(!armed){armed=true;go.textContent='确认打印 · '+el('summary').textContent;report('请关闭纸仓，并确保附近只有一台开启的蓝牙打印机。');return}
   busy=true
   document.querySelectorAll('input,select,textarea,button').forEach(e=>e.disabled=true)
-  setLinkState('connecting')
+  setLinkState(binding.live?'printing':'connecting')
   report('连接中，请保持应用在前台…')
   let data=''
   for(const b of packet)data+=String.fromCharCode(b)
@@ -424,19 +425,6 @@ document.addEventListener('input',e=>{
   if(mode==='grid'&&el('grid').contains(e.target))return
   render()
 })
-
-el('probe').onclick=()=>{
-  if(busy)return
-  testing=busy=true
-  armed=false
-  setLinkState('connecting')
-  document.querySelectorAll('input,select,textarea,button').forEach(e=>e.disabled=true)
-  report('正在检测蓝牙打印机，不会走纸…')
-  try{
-    if(window.Android)window.Android.send('probe')
-    else window.webkit.messageHandlers.printJob.postMessage('probe')
-  }catch(e){report('请在手机应用中测试蓝牙连接',true)}
-}
 
 const quitButton=el('quit')
 const iosQuit=window.webkit?.messageHandlers?.quit

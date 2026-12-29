@@ -113,3 +113,18 @@ canvas{display:block;width:100%;box-shadow:0 2px 5px #0001}
 #previewBar{align-items:flex-start}
 #previewBar b{white-space:nowrap;flex:none}
 #previewBar #summary{text-align:right;line-height:1.4}
+.device{cursor:pointer}
+.deviceText{max-width:53%}
+.device strong{font-size:clamp(21px,6vw,30px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#manager{position:fixed;inset:0;background:#0a302e75;z-index:9999;display:flex;align-items:flex-end;justify-content:center;padding-top:12px}
+#manager section{max-height:95%;overflow:auto;width:min(100%,540px);margin:0;border-radius:24px 24px 0 0;padding:20px 20px 30px}
+#manager h2{margin:0}
+#manager button{width:100%;margin:8px 0}
+#manager #closeManager{width:auto;margin:0}
+#manager #connectNow{background:var(--green);color:white}
+#manager #forget{color:#a33a32;background:#fff3f1}
+#manager #alias{width:62%}
+#manager label>:last-child{max-width:62%;overflow-wrap:anywhere;text-align:right}
+#connection{background:#edf6f1;color:#155f51;padding:12px;border-radius:12px;overflow-wrap:anywhere}
+#nearby button{justify-content:space-between;overflow-wrap:anywhere}
+#nearby small{white-space:nowrap}

@@ -6,12 +6,12 @@
 <header id="bar">
   <h1 id="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#006756"/><path d="M11 12V7H25V12M7 23V16Q7 14 9 14H27Q29 14 29 16V23H26V20H10V23Z" fill="white"/><path d="M12 22H24V29H12Z" fill="#c4f989"/><path d="M15 25H21" stroke="#006756" stroke-width="1.6"/></svg>口袋打印</h1>
   <button id="back" hidden><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg><span></span></button>
-  <button id="probe" data-state="off" title="点击检测蓝牙打印机"><span class="dot"></span><span id="probeText">未连接</span></button>
+  <button id="probe" data-state="off" title="设备管理"><span class="dot"></span><span id="probeText">设备管理</span></button>
 </header>
 <output id="diagnostic" role="status"></output>
 <main id="home">
-  <div class="device">
-    <div class="deviceText"><span>蓝牙打印机</span><strong>自动发现</strong><small>48 mm 热敏纸 · 384 点宽</small></div>
+  <div class="device" role="button" tabindex="0">
+    <div class="deviceText"><span>蓝牙打印机</span><strong>添加打印机</strong><small>点击扫描附近设备 ›</small></div>
     <svg viewBox="0 0 200 172" aria-hidden="true">
       <defs>
         <linearGradient id="edge" x2=".2" y2="1"><stop stop-color="#b1d4c8"/><stop offset="1" stop-color="#6e9d93"/></linearGradient>
@@ -49,7 +49,7 @@
     </button>
   </nav>
   <button id="quit" hidden>退出</button>
-  <footer>PocketPrint &nbsp;·&nbsp; v0.1.6</footer>
+  <footer>PocketPrint &nbsp;·&nbsp; v0.2.0</footer>
 </main>
 <main id="editor" hidden>
 <nav id="modes">
@@ -121,4 +121,21 @@
 <header id="previewBar"><b>打印预览</b><output id="summary"></output></header>
 <div id="sheet"><canvas width="384" id="paper"></canvas></div>
 <button id="go">连接并打印</button><output id="status" aria-live="polite"></output>
-</main><script src="print.js"></script><script src="vendor/fflate.js"></script><script src="files.js"></script><script src="ui.js"></script></html>
+</main><div id="manager" hidden role="dialog" aria-modal="true" aria-label="设备管理">
+<section>
+<header><h2>设备管理</h2><button id="closeManager">完成</button></header>
+<p id="connection" role="status"></p>
+<div id="nearby"></div>
+<div id="bound" hidden>
+<label>设备名称<input maxlength="32" id="alias" placeholder="自定义名称"></label>
+<label>蓝牙名称<span id="model"></span></label>
+<label><span id="idKind">设备标识</span><small id="peer"></small></label>
+<label>上次连接<small id="lastSeen"></small></label>
+<label>空闲断开<select id="idle"><option value="1">1 分钟</option><option value="5">5 分钟</option><option value="15">15 分钟</option><option value="30">30 分钟</option></select></label>
+</div>
+<button id="connectNow">扫描附近设备</button>
+<button id="disconnect" hidden>断开连接</button>
+<button id="forget" hidden>解除绑定</button>
+<small>仅保存在本机。测试连接不会走纸。</small>
+</section></div>
+<script src="print.js"></script><script src="vendor/fflate.js"></script><script src="files.js"></script><script src="ui.js"></script><script src="printer.js"></script></html>
