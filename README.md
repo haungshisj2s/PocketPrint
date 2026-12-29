@@ -13,6 +13,24 @@
 
 其他打印机型号、手机机型与固件版本的兼容性仍在验证中。
 
+## 预览与下载
+
+界面演示（10.8 秒高清版见 [PocketPrint-0.1.6-demo.mp4](https://github.com/haungshisj2s/PocketPrint/releases/download/v0.1.6/PocketPrint-0.1.6-demo.mp4)）：
+
+![口袋打印演示](assets/demo.gif)
+
+| 首页 | 自定义文本 | 分格打印 |
+| --- | --- | --- |
+| ![首页](assets/home.png) | ![自定义文本](assets/text.png) | ![分格打印](assets/grid.png) |
+
+安装包与校验值见 [v0.1.6 Release](https://github.com/haungshisj2s/PocketPrint/releases/tag/v0.1.6)：
+
+| 平台 | 文件 | 说明 |
+| --- | --- | --- |
+| Android 8.0+ | [PocketLabel-0.1.6.apk](https://github.com/haungshisj2s/PocketPrint/releases/download/v0.1.6/PocketLabel-0.1.6.apk) | 可直接安装 |
+| iOS | [PocketLabel-unsigned-0.1.6.ipa](https://github.com/haungshisj2s/PocketPrint/releases/download/v0.1.6/PocketLabel-unsigned-0.1.6.ipa) · [PocketLabel-iPhone-0.1.6.zip](https://github.com/haungshisj2s/PocketPrint/releases/download/v0.1.6/PocketLabel-iPhone-0.1.6.zip) | 未签名，仅用于构建检查或自行签名；普通 iPhone 安装需 TestFlight 或自签 |
+| 校验 | [SHA256SUMS-0.1.6.txt](https://github.com/haungshisj2s/PocketPrint/releases/download/v0.1.6/SHA256SUMS-0.1.6.txt) | 上述文件的 SHA-256 |
+
 ## 首页
 
 应用显示名为「口袋打印」。保留原应用标识 org.pocketlabel.app，便于沿用签名与升级；工程目录已更名为 PocketPoint，安装包仍使用 PocketLabel 前缀。
