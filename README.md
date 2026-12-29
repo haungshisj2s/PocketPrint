@@ -15,7 +15,7 @@
 
 ## 预览与下载
 
-界面演示（10.8 秒高清版见 [PocketPrint-0.1.6-demo.mp4](https://github.com/haungshisj2s/PocketPrint/releases/download/v0.1.6/PocketPrint-0.1.6-demo.mp4)）：
+界面演示（10.8 秒高清版见 [GitHub MP4](https://github.com/haungshisj2s/PocketPrint/releases/download/v0.1.6/PocketPrint-0.1.6-demo.mp4) ｜ [Gitee MP4](https://gitee.com/huangshishangjiang/PocketPrint/releases/download/v0.1.6/PocketPrint-0.1.6-demo.mp4)）：
 
 ![口袋打印演示](assets/demo.gif)
 
@@ -23,15 +23,15 @@
 | --- | --- | --- |
 | ![首页](assets/home.png) | ![自定义文本](assets/text.png) | ![分格打印](assets/grid.png) |
 
-安装包与校验值见 [v0.1.6 Release](https://github.com/haungshisj2s/PocketPrint/releases/tag/v0.1.6)：
+安装包与校验值见 [GitHub v0.1.6 Release](https://github.com/haungshisj2s/PocketPrint/releases/tag/v0.1.6) ｜ [Gitee v0.1.6 Release](https://gitee.com/huangshishangjiang/PocketPrint/releases/tag/v0.1.6)：
 
-| 平台 | 文件 | 说明 |
-| --- | --- | --- |
-| Android 8.0+ | [PocketLabel-0.1.6.apk](https://github.com/haungshisj2s/PocketPrint/releases/download/v0.1.6/PocketLabel-0.1.6.apk) | 可直接安装 |
-| iOS | [PocketLabel-unsigned-0.1.6.ipa](https://github.com/haungshisj2s/PocketPrint/releases/download/v0.1.6/PocketLabel-unsigned-0.1.6.ipa) · [PocketLabel-iPhone-0.1.6.zip](https://github.com/haungshisj2s/PocketPrint/releases/download/v0.1.6/PocketLabel-iPhone-0.1.6.zip) | 未签名，仅用于构建检查或自行签名；普通 iPhone 安装需 TestFlight 或自签 |
-| 校验 | [SHA256SUMS-0.1.6.txt](https://github.com/haungshisj2s/PocketPrint/releases/download/v0.1.6/SHA256SUMS-0.1.6.txt) | 上述文件的 SHA-256 |
+| 平台 | GitHub | Gitee 镜像 | 说明 |
+| --- | --- | --- | --- |
+| Android 8.0+ | [PocketLabel-0.1.6.apk](https://github.com/haungshisj2s/PocketPrint/releases/download/v0.1.6/PocketLabel-0.1.6.apk) | [下载](https://gitee.com/huangshishangjiang/PocketPrint/releases/download/v0.1.6/PocketLabel-0.1.6.apk) | 可直接安装 |
+| iOS | [PocketLabel-unsigned-0.1.6.ipa](https://github.com/haungshisj2s/PocketPrint/releases/download/v0.1.6/PocketLabel-unsigned-0.1.6.ipa) · [PocketLabel-iPhone-0.1.6.zip](https://github.com/haungshisj2s/PocketPrint/releases/download/v0.1.6/PocketLabel-iPhone-0.1.6.zip) | [ipa](https://gitee.com/huangshishangjiang/PocketPrint/releases/download/v0.1.6/PocketLabel-unsigned-0.1.6.ipa) · [zip](https://gitee.com/huangshishangjiang/PocketPrint/releases/download/v0.1.6/PocketLabel-iPhone-0.1.6.zip) | 未签名，仅用于构建检查或自行签名；普通 iPhone 安装需 TestFlight 或自签 |
+| 校验 | [SHA256SUMS-0.1.6.txt](https://github.com/haungshisj2s/PocketPrint/releases/download/v0.1.6/SHA256SUMS-0.1.6.txt) | [下载](https://gitee.com/huangshishangjiang/PocketPrint/releases/download/v0.1.6/SHA256SUMS-0.1.6.txt) | 上述文件的 SHA-256 |
 
-代码镜像：[Gitee · huangshishangjiang/PocketPrint](https://gitee.com/huangshishangjiang/PocketPrint)
+双平台仓库：[GitHub · haungshisj2s/PocketPrint](https://github.com/haungshisj2s/PocketPrint) ｜ [Gitee · huangshishangjiang/PocketPrint](https://gitee.com/huangshishangjiang/PocketPrint)
 
 ## 首页
 
