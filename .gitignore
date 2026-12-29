@@ -1,0 +1,15 @@
+.DS_Store
+.idea/
+.gradle/
+build/
+dist/
+local.properties
+xcuserdata/
+DerivedData/
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+*.xcuserstate
+.env
+.workbuddy/
