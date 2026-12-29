@@ -72,8 +72,10 @@
 </section>
 <section id="grid"><header><b>分格打印</b><small id="gridSize">2 × 5</small></header>
 <div id="gridSetup">
-<label>每行枚数（1–8）<input id="gridCols" type="number" min="1" max="8" value="2"></label>
-<label>行数<input id="gridRows" type="number" min="1" step="1" value="5"></label>
+<div class="gridSpec"><span class="specLabel">每行枚数<small>1–8 枚</small></span>
+<div class="stepper"><button type="button" data-step="cols:-1" aria-label="减少每行枚数">−</button><input id="gridCols" type="number" min="1" max="8" value="2" inputmode="numeric"><button type="button" data-step="cols:1" aria-label="增加每行枚数">+</button></div></div>
+<div class="gridSpec"><span class="specLabel">行数<small>空白行不占走纸</small></span>
+<div class="stepper"><button type="button" data-step="rows:-1" aria-label="减少行数">−</button><input id="gridRows" type="number" min="1" step="1" value="5" inputmode="numeric"><button type="button" data-step="rows:1" aria-label="增加行数">+</button></div></div>
 </div>
 <nav id="gridTools">
 <button id="gridMulti" aria-pressed="false">多选</button><button id="gridAll">全选</button><button id="gridNone">取消</button>
@@ -116,7 +118,7 @@
 <label id="densityRow">浓度<select id="density"><option value="-1">轻</option><option value="0" selected>适中</option><option value="1">浓</option></select></label>
 <small id="densityHint">软件调节深浅，打印头加热功率保持不变。</small>
 </section>
-<header><b>打印预览</b><output id="summary"></output></header>
+<header id="previewBar"><b>打印预览</b><output id="summary"></output></header>
 <div id="sheet"><canvas width="384" id="paper"></canvas></div>
 <button id="go">连接并打印</button><output id="status" aria-live="polite"></output>
 </main><script src="print.js"></script><script src="vendor/fflate.js"></script><script src="files.js"></script><script src="ui.js"></script></html>

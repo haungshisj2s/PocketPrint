@@ -21,4 +21,21 @@ function raster(rgba,density){
   }
   return bits
 }
-if(typeof module!=='undefined')module.exports={packetize,raster}
+function activeGridRows(cells,cols,rows,printBorder){
+  const out=[]
+  for(let r=0;r<rows;r++){
+    let need=48,ink=false
+    for(let c=0;c<cols;c++){
+      const cell=cells[r*cols+c]
+      if(!cell)continue
+      const text=cell.text.trim()
+      if(text||(printBorder&&cell.border!=='dash'&&cell.border!=='none'))ink=true
+      let h=cell.size+24
+      if(text&&(cell.vertical||cell.rotate%180))h=Math.min(600,Math.ceil(cell.size*Array.from(text).length*.95+24))
+      if(h>need)need=h
+    }
+    if(ink)out.push({row:r,height:Math.ceil(need/8)*8})
+  }
+  return out
+}
+if(typeof module!=='undefined')module.exports={packetize,raster,activeGridRows}

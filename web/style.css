@@ -64,10 +64,15 @@ canvas{display:block;width:100%;box-shadow:0 2px 5px #0001}
 #editor label{min-height:50px}
 #sheet:has(canvas[height="0"]){display:none}
 :focus-visible{outline:2px solid #138873;outline-offset:1px}
-#gridSetup{display:flex;gap:0;margin-bottom:10px}
-#gridSetup label{flex:1;min-height:48px;border-top:0;gap:6px;font-size:14px}
-#gridSetup label+label{border-left:1px solid var(--line)}
-#gridSetup input{width:64px;flex:none}
+#gridSetup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;background:#f3f8f6;border-radius:12px;padding:10px 12px}
+.gridSpec{display:flex;flex-direction:column;gap:6px;min-width:0}
+.gridSpec+.gridSpec{border-left:1px solid #dfeae6;padding-left:12px}
+.specLabel{display:flex;flex-direction:column;gap:1px;font-size:13px;font-weight:600;color:var(--ink)}
+.specLabel small{font-size:11px;font-weight:400;color:var(--sub)}
+.stepper{display:flex;align-items:center;gap:4px;background:white;border:1px solid #dfeae6;border-radius:10px;padding:3px}
+.stepper button{flex:none;width:34px;min-height:38px;padding:0;border-radius:8px;background:#edf5f2;font-size:18px;font-weight:600;line-height:1}
+.stepper input{flex:1;width:100%;min-width:0;border:0;background:transparent;font-size:16px;font-weight:600;color:var(--green);padding:4px 0;-moz-appearance:textfield}
+.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 #gridTools{flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #gridTools button{flex:1 0 auto;min-height:36px;font-size:13px;padding:7px 10px}
 #gridMulti[aria-pressed=true]{background:var(--green);color:white}
@@ -105,3 +110,6 @@ canvas{display:block;width:100%;box-shadow:0 2px 5px #0001}
 .swatch-round{border-radius:7px}
 .swatch-corner{border:0;border-left:2px solid currentColor;border-top:2px solid currentColor}
 .swatch-none{border:0;background:linear-gradient(135deg,transparent 44%,currentColor 45%,currentColor 55%,transparent 56%)}
+#previewBar{align-items:flex-start}
+#previewBar b{white-space:nowrap;flex:none}
+#previewBar #summary{text-align:right;line-height:1.4}

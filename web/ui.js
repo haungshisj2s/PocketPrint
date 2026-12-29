@@ -15,7 +15,7 @@ const BORDER_STYLES={dash:'裁切虚线',thin:'细实线',bold:'粗实线',doubl
 const cellDefaults=()=>({text:'',size:64,spacing:4,align:'center',density:0,bold:true,border:'dash',vertical:false,rotate:0})
 const styleInputs=['cellSize','cellSpacing','cellAlign','cellDensity','cellWeight','cellBorder','cellLayout','cellRotate']
 const off=document.createElement('canvas'),octx=off.getContext('2d')
-let gridCols=2,gridRows=5,cells=[],sel=new Set([0]),multi=false
+let gridCols=2,gridRows=5,cells=[],sel=new Set([0]),multi=false,activeRows=0
 let printBorder=true,borderStyle='dash'
 
 function buildGridDOM(){
@@ -147,10 +147,12 @@ function setupGrid(){
   const resize=()=>{
     const c=Math.round(Number(el('gridCols').value)),r=Math.round(Number(el('gridRows').value))
     if(!Number.isInteger(c)||c<1||c>8||!Number.isInteger(r)||r<1){
+      el('gridCols').value=gridCols;el('gridRows').value=gridRows
       el('cellHint').textContent=el('status').textContent='每行 1–8 枚，行数至少 1'
       return
     }
     if(c*r>1000){
+      el('gridCols').value=gridCols;el('gridRows').value=gridRows
       el('cellHint').textContent=el('status').textContent='单批最多 1000 格，请减少行数'
       return
     }
@@ -169,6 +171,16 @@ function setupGrid(){
   }
   el('gridCols').onchange=resize
   el('gridRows').onchange=resize
+  for(const btn of el('gridSetup').querySelectorAll('[data-step]')){
+    btn.onclick=()=>{
+      const [key,delta]=btn.dataset.step.split(':')
+      const inp=el(key==='cols'?'gridCols':'gridRows')
+      const max=key==='cols'?8:Math.max(1,Math.floor(1000/gridCols))
+      const next=(Math.round(Number(inp.value))||(key==='cols'?gridCols:gridRows))+Number(delta)
+      inp.value=String(Math.min(max,Math.max(1,next)))
+      resize()
+    }
+  }
   el('gridMulti').onclick=()=>{
     multi=!multi
     if(!multi&&sel.size>1)sel=new Set([Math.min(...sel)])
@@ -313,20 +325,15 @@ function renderGrid(){
   }
   const edges=Array.from({length:cols+1},(_,k)=>Math.round(k*48/cols))
   const colBytes=edges.slice(1).map((v,k)=>v-edges[k])
-  const heights=[]
-  for(let r=0;r<rows;r++){
-    let need=48
-    for(let c=0;c<cols;c++){
-      const cell=cells[r*cols+c],text=cell.text.trim()
-      let h=cell.size+24
-      if(text&&(cell.vertical||cell.rotate%180)){
-        h=Math.min(600,Math.ceil(cell.size*Array.from(text).length*.95+24))
-      }
-      if(h>need)need=h
-    }
-    heights.push(Math.ceil(need/8)*8)
+  const active=activeGridRows(cells,cols,rows,printBorder)
+  activeRows=active.length
+  if(!activeRows){
+    paper.height=0
+    el('summary').textContent='没有可打印内容，请填写标签，或选择会印出空白格的边框'
+    go.disabled=true
+    return
   }
-  const totalH=top*8+heights.reduce((a,b)=>a+b,0)+bottom*8
+  const totalH=top*8+active.reduce((a,b)=>a+b.height,0)+bottom*8
   if(totalH<8||totalH>MAX_LINES){
     paper.height=0
     el('summary').textContent='超出单批打印长度上限（'+MAX_LINES+' 点），请减少行数或字号'
@@ -337,8 +344,7 @@ function renderGrid(){
   ctx.fillStyle='white';ctx.fillRect(0,0,384,totalH)
   const pageBits=new Uint8Array(totalH*48)
   let shrunk=0,y0=top*8
-  for(let r=0;r<rows;r++){
-    const rowH=heights[r]
+  for(const {row:r,height:rowH} of active){
     for(let c=0;c<cols;c++){
       const cell=cells[r*cols+c]
       const startByte=edges[c],byteW=colBytes[c]
@@ -378,7 +384,10 @@ function previewBits(image,bits,extra){
   }
   ctx.putImageData(image,0,0)
   packet=packetize(bits)
-  el('summary').textContent=(mode==='grid'?gridCols+' 列 × '+gridRows+' 行':'当前第 '+pageNo+' 页')+' · 预计走纸 '+Number((paper.height/8).toFixed(1))+' mm'+(extra?' · '+extra:'')
+  const label=mode==='grid'
+    ?gridCols+' 列 × '+activeRows+' 行'+(activeRows<gridRows?'（忽略 '+(gridRows-activeRows)+' 空白行）':'')
+    :'当前第 '+pageNo+' 页'
+  el('summary').textContent=label+' · 预计走纸 '+Number((paper.height/8).toFixed(1))+' mm'+(extra?' · '+extra:'')
   go.disabled=busy
 }
 function report(msg,done){

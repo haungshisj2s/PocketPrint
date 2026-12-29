@@ -1,6 +1,6 @@
 const test=require('node:test')
 const assert=require('node:assert/strict')
-const {packetize,raster}=require('../web/print.js')
+const {packetize,raster,activeGridRows}=require('../web/print.js')
 test('384 dots, MSB first, black = 1',()=>{
  const pixels=new Uint8Array(384*4).fill(255)
  for(const n of [0,1,7,8,383]) pixels[n*4]=0
@@ -26,4 +26,22 @@ test('software density erodes and expands strokes',()=>{
  for(let y=1;y<=3;y++)for(let x=9;x<=11;x++)rgba[(384*y+x)*4]=0
  const count=d=>Array.from(raster(rgba,d)).reduce((a,b)=>a+b.toString(2).split('1').length-1,0)
  assert.deepEqual([-1,0,1].map(count),[1,9,25])
+})
+const makeCells=(n,override={})=>
+ Array.from({length:n},()=>({text:'',size:64,spacing:4,align:'center',density:0,bold:true,border:'dash',vertical:false,rotate:0,...override}))
+test('grid skips rows without label text under cut dashes',()=>{
+ const cells=makeCells(22);cells[0].text='M3×6';cells[1].text='M3×8'
+ assert.deepEqual(activeGridRows(cells,2,11,true),[{row:0,height:88}])
+})
+test('grid with no content has no printable rows',()=>{
+ assert.deepEqual(activeGridRows(makeCells(22),2,11,true),[])
+})
+test('borders that draw blank cells keep those rows',()=>{
+ const cells=makeCells(6,{border:'thin'})
+ assert.equal(activeGridRows(cells,2,3,true).length,3)
+ assert.deepEqual(activeGridRows(cells,2,3,false),[])
+})
+test('vertical text grows its row height',()=>{
+ const cells=makeCells(2);cells[0].text='ABC';cells[0].vertical=true
+ assert.ok(activeGridRows(cells,2,1,true)[0].height>88)
 })
