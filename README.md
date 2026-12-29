@@ -105,3 +105,7 @@
 点击右上角状态按钮（显示「未连接」时），无需填写标签。应用先查询系统中已连接的 FF00 外设，再按 FF00 服务过滤广播扫描，不限制设备名称。检测到 FF00 服务下存在支持带响应写入的特征（优先 FF02）后即释放本次连接，提示中会显示设备名，测试不会调用写入。成功仅表示发现可写接口。实际打印时请勿同时在其他应用发送任务。
 
 如提示未扫描到设备，可在原厂应用中主动断开后再测。若提示服务或特征查询超时，请记录具体提示和 iOS 版本。诊断日志前缀为 PocketLabelBLE，不记录标签内容。
+
+## 支持项目
+
+如果喜欢这个项目，请点击 **Star** 支持一下：[GitHub · haungshisj2s/PocketPrint](https://github.com/haungshisj2s/PocketPrint) ｜ [Gitee · huangshishangjiang/PocketPrint](https://gitee.com/huangshishangjiang/PocketPrint)。也欢迎提交 Issue 分享打印机型号、手机系统与实机兼容性反馈。
